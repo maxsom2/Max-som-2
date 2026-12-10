@@ -376,35 +376,34 @@
    RODAPÉ
 ========================================================= */
 
-.admin-footer {
-  gap: 15px 24px;
+.signup-footer {
+  gap: 16px 24px;
 }
 
-.admin-footer-links {
+.signup-footer-links {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 18px;
 }
 
-.admin-footer-links a {
-  color: var(--admin-muted);
+.signup-footer-links a {
+  color: var(--signup-muted);
   font-size: 12px;
   text-decoration: none;
 }
 
-.admin-footer-links a:hover {
-  color: var(--admin-accent);
+.signup-footer-links a:hover {
+  color: var(--signup-accent);
 }
 
 /* =========================================================
-   FOCO E ACESSIBILIDADE
+   ACESSIBILIDADE
 ========================================================= */
 
-.admin-main a:focus-visible,
-.admin-main button:focus-visible,
-.admin-main input:focus-visible,
-.admin-main textarea:focus-visible,
-.admin-menu button:focus-visible {
+.signup-main a:focus-visible,
+.signup-main button:focus-visible,
+.signup-main input:focus-visible,
+.topbar a:focus-visible {
   outline: 3px solid #93c5fd;
   outline-offset: 3px;
 }
@@ -413,146 +412,69 @@
    TABLETS
 ========================================================= */
 
-@media (max-width: 1100px) {
-  .admin-shell {
-    grid-template-columns: 205px minmax(0, 1fr);
-    gap: 17px;
+@media (max-width: 1000px) {
+  .signup-main {
+    padding: 26px 24px 38px;
   }
 
-  .admin-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .admin-support-grid {
+  .signup-layout {
     grid-template-columns: 1fr;
+  }
+
+  .signup-information h2 {
+    max-width: 650px;
   }
 }
 
 /* =========================================================
-   CELULARES E TELAS ESTREITAS
+   CELULARES
 ========================================================= */
 
-@media (max-width: 760px) {
-  .admin-batch-source-grid { grid-template-columns: minmax(0, 1fr); }
-  .admin-publication-import-heading { align-items: stretch; flex-direction: column; }
-  .admin-publication-import-heading button { width: 100%; }
-  .admin-batch-selection-toolbar { align-items: stretch; flex-direction: column; }
-  .admin-batch-selection-actions { display: grid; grid-template-columns: 1fr; }
-  .admin-batch-selection-actions button { width: 100%; }
-  .admin-batch-group-fields { grid-template-columns: minmax(0, 1fr); }
-  .admin-batch-image-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .admin-main {
-    padding: 18px 15px 30px;
+@media (max-width: 700px) {
+  .signup-main {
+    padding: 18px 16px 30px;
   }
 
-  .admin-hero {
-    padding: 29px 22px;
+  .signup-hero {
+    padding: 30px 23px;
     border-radius: 17px;
   }
 
-  .admin-hero h1 {
-    font-size: clamp(28px, 8vw, 37px);
+  .signup-hero h1 {
+    font-size: clamp(28px, 8vw, 38px);
   }
 
-  .admin-hero > p {
-    font-size: 13px;
+  .signup-hero > p {
+    font-size: 14px;
   }
 
-  .admin-shell {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 17px;
+  .signup-layout {
+    gap: 16px;
+    margin-top: 18px;
   }
 
-  .admin-sidebar {
-    position: static;
-    padding: 16px;
+  .signup-panel,
+  .signup-information {
+    padding: 23px 18px;
+    border-radius: 15px;
   }
 
-  .admin-menu {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .admin-menu button {
-    min-height: 42px;
-    padding: 9px;
-    font-size: 11px;
-  }
-
-  .admin-sidebar-help {
-    margin-top: 15px;
-    padding-top: 13px;
-  }
-
-  .admin-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .stat-card {
-    padding: 17px;
-  }
-
-  .stat-card strong {
+  .signup-heading h2,
+  .signup-information h2 {
     font-size: 25px;
   }
 
-  .admin-quick-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .admin-card {
-    padding: 21px 16px;
-  }
-
-  .admin-form {
-    grid-template-columns: minmax(0, 1fr);
+  .signup-form {
     gap: 17px;
   }
 
-  .admin-field.full {
-    grid-column: auto;
-  }
-
-  .admin-checkboxes,
-  .admin-form-actions {
-    grid-column: auto;
-  }
-
-  .admin-form-actions {
-    flex-direction: column;
-  }
-
-  .admin-form-actions button {
-    width: 100%;
-  }
-
-  .admin-item,
-  .admin-user-card {
+  .signup-footer {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  .admin-item-actions,
-  .admin-user-actions {
-    justify-content: flex-start;
-    width: 100%;
-  }
-
-  .admin-welcome-card {
-    padding: 19px;
-    gap: 13px;
-  }
-
-  .admin-welcome-icon {
-    width: 39px;
-    height: 39px;
-    flex-basis: 39px;
-  }
-
-  .admin-footer {
-    align-items: flex-start;
-    flex-direction: column;
+  .signup-footer-links {
+    gap: 10px 15px;
   }
 }
 
@@ -561,36 +483,33 @@
 ========================================================= */
 
 @media (max-width: 380px) {
-  .admin-main {
-    padding-right: 11px;
-    padding-left: 11px;
+  .signup-main {
+    padding-right: 12px;
+    padding-left: 12px;
   }
 
-  .admin-hero {
-    padding: 24px 17px;
+  .signup-hero {
+    padding: 25px 18px;
   }
 
-  .admin-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .signup-panel,
+  .signup-information {
+    padding: 19px 14px;
   }
 
-  .admin-menu {
-    grid-template-columns: minmax(0, 1fr);
+  .signup-benefit {
+    gap: 10px;
   }
 
-  .admin-welcome-card {
+  .signup-benefit-number {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .signup-footer-links {
     flex-direction: column;
-  }
-
-  .admin-item-actions,
-  .admin-user-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .admin-item-actions button,
-  .admin-user-actions button {
-    width: 100%;
+    gap: 9px;
   }
 }
 
@@ -606,178 +525,3 @@
     scroll-behavior: auto !important;
   }
 }
-
-/* Fluxo administrativo das solicitações */
-.admin-request-card { display: grid; gap: 10px; }
-.admin-request-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.admin-request-status { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px; background: #eef4ff; color: #174c91; font-size: 12px; font-weight: 700; }
-.admin-request-card > small { color: #64748b; overflow-wrap: anywhere; }
-.admin-request-card p { white-space: pre-wrap; overflow-wrap: anywhere; }
-.admin-request-card details summary { color: #174c91; cursor: pointer; font-weight: 700; }
-.admin-request-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
-.admin-request-actions button { min-height: 38px; }
-.stat-unavailable { display: block; margin-top: 3px; color: #8a5a00; font-size: 11px; }
-@media (max-width: 600px) {
-  .admin-request-actions { flex-direction: column; align-items: stretch; }
-  .admin-request-actions button { width: 100%; }
-}
-
-
-/* Mensagem explicativa quando a conta autenticada ainda não tem perfil autorizado. */
-.admin-access-denied {
-  max-width: 880px;
-  margin: clamp(24px, 5vw, 64px) auto;
-  padding: clamp(24px, 4vw, 48px);
-  border: 1px solid rgba(20, 121, 246, .20);
-  border-radius: 24px;
-  background: radial-gradient(circle at 90% 0%, rgba(20,121,246,.13), transparent 34%), linear-gradient(145deg, #fff, #f2f7ff);
-  box-shadow: 0 24px 65px rgba(11,31,58,.10);
-}
-.admin-access-icon {
-  display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 18px;
-  border-radius: 18px; background: #e5efff; color: #1479f6; font-size: 25px;
-}
-.admin-access-denied h1 { margin: 8px 0 12px; color: #0b1f3a; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; }
-.admin-access-denied p { max-width: 680px; color: #53657c; line-height: 1.75; }
-.admin-access-denied .admin-access-help { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: rgba(11,31,58,.05); }
-.admin-access-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.admin-access-actions a { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
-@media (max-width: 540px) { .admin-access-actions { flex-direction: column; } .admin-access-actions a { width: 100%; } }
-
-/* =========================================================
-   CADASTROS AUXILIARES — marcas e categorias
-========================================================= */
-.admin-reference-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: 16px;
-}
-.admin-reference-card {
-  min-width: 0;
-  margin-bottom: 0;
-  padding: clamp(16px, 2vw, 22px);
-  background:
-    radial-gradient(circle at 100% 0%, rgba(37, 99, 235, .055), transparent 28%),
-    #fff;
-}
-.admin-reference-card .admin-card-heading {
-  min-height: 80px;
-  margin-bottom: 18px;
-}
-.admin-reference-card .admin-card-heading h3 {
-  font-size: 16px;
-}
-.admin-reference-form {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 13px;
-}
-.admin-reference-form .admin-field.full,
-.admin-reference-form .admin-form-actions {
-  grid-column: 1 / -1;
-}
-.admin-reference-form .admin-form-actions button {
-  flex: 1 1 130px;
-}
-.admin-reference-divider {
-  height: 1px;
-  margin: 22px 0 16px;
-  background: var(--admin-border);
-}
-.admin-reference-list-title {
-  margin: 0 0 12px;
-  color: var(--admin-primary);
-  font-size: 13px;
-  font-weight: 800;
-}
-.admin-reference-item {
-  align-items: flex-start;
-  flex-wrap: wrap;
-  padding: 12px;
-}
-.admin-reference-item > div:first-child {
-  flex: 1 1 140px;
-}
-.admin-reference-item .admin-item-actions {
-  justify-content: flex-start;
-}
-.admin-reference-status {
-  display: inline-flex;
-  align-self: flex-start;
-  width: fit-content;
-  margin-top: 3px;
-  padding: 3px 7px;
-  border-radius: 999px;
-  font-size: 10px !important;
-  font-weight: 800;
-}
-.admin-reference-status.is-active {
-  background: #dcfce7;
-  color: #166534;
-}
-.admin-reference-status.is-inactive {
-  background: #f1f5f9;
-  color: #64748b;
-}
-.admin-reference-extra {
-  overflow-wrap: anywhere;
-}
-.admin-reference-error {
-  padding: 14px;
-  border: 1px solid #fecaca;
-  border-radius: 10px;
-  background: #fff7f7;
-  color: #991b1b;
-  font-size: 12px;
-  line-height: 1.6;
-}
-.admin-reference-error p {
-  margin: 7px 0;
-  overflow-wrap: anywhere;
-}
-.admin-reference-error small {
-  color: #7f1d1d;
-}
-#referenciasAdmin .message {
-  grid-column: 1 / -1;
-  margin-top: 2px;
-}
-@media (max-width: 1180px) {
-  .admin-reference-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .admin-reference-card:last-child { grid-column: 1 / -1; }
-}
-@media (max-width: 720px) {
-  .admin-reference-grid { grid-template-columns: minmax(0, 1fr); }
-  .admin-reference-card:last-child { grid-column: auto; }
-  .admin-reference-card .admin-card-heading { min-height: 0; }
-  .admin-reference-form .admin-form-actions button { flex: 1 1 100%; }
-}
-
-
-/* Prévia das conversas na área administrativa — organização estilo caixa de entrada. */
-.admin-support-grid #adminConversas { padding-top: 4px; }
-.admin-support-grid .admin-conversation-preview {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin: 0;
-  padding: 12px 10px;
-  border: 0;
-  border-bottom: 1px solid #edf1f6;
-  border-radius: 0;
-  color: inherit;
-  text-decoration: none;
-  transition: background .18s ease;
-}
-.admin-support-grid .admin-conversation-preview:hover { background: #f5f9ff; }
-.admin-support-grid .admin-conversation-preview:last-child { border-bottom: 0; }
-.admin-conversation-avatar { flex-basis: 40px; width: 40px; height: 40px; font-size: 11px; }
-.admin-conversation-copy { display: block; flex: 1; min-width: 0; }
-.admin-conversation-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.admin-conversation-line strong { overflow: hidden; color: var(--admin-text); font-size: 12px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
-.admin-conversation-line time { flex: 0 0 auto; color: var(--admin-muted); font-size: 9px; }
-.admin-conversation-subject { display: block; overflow: hidden; margin-top: 3px; color: var(--admin-accent); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
-.admin-conversation-preview { display: block; overflow: hidden; margin-top: 4px; color: var(--admin-muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
-.admin-conversation-unread { display: inline-flex; align-items: center; justify-content: center; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 999px; background: #2563eb; color: #fff; font-size: 9px; font-weight: 850; }
-.admin-conversation-note { margin: 8px 0; padding: 9px 10px; border-radius: 8px; background: #fffbeb; color: #854d0e; font-size: 10px; line-height: 1.6; }
-@media (max-width: 900px) { .admin-support-grid { grid-template-columns: 1fr; } }
