@@ -3600,7 +3600,7 @@ function publicationBatchCategoryOptions(selectedValue = "") {
 function publicationBatchSyncGroupEdits() {
   qsa("[data-batch-title-index]").forEach((input) => {
     const group = publicationBatchGroups[Number(input.dataset.batchTitleIndex)];
-    if (group && input.value.trim()) group.title = input.value.trim();
+if (group) group.title = input.value.trim();
   });
   qsa("[data-batch-category-index]").forEach((select) => {
     const group = publicationBatchGroups[Number(select.dataset.batchCategoryIndex)];
@@ -3649,8 +3649,8 @@ function renderPublicationBatchPreview() {
       </div>
       <div class="admin-batch-group-fields">
         <label class="admin-field">
-          <span>Título da publicação *</span>
-          <input type="text" maxlength="120" required value="${esc(group.title)}" data-batch-title-index="${groupIndex}" placeholder="Nome desta publicação">
+          <span>Título da publicação (opcional)</span>
+<input type="text" maxlength="120" value="${esc(group.title)}" data-batch-title-index="${groupIndex}" placeholder="Nome desta publicação (opcional)">
         </label>
         <label class="admin-field">
           <span>Categoria *</span>
@@ -3840,9 +3840,9 @@ async function runPublicationBatchImport() {
   }
 
   publicationBatchSyncGroupEdits();
-  const invalid = publicationBatchGroups.filter((group) => !group.title.trim() || !group.categoryId);
+  const invalid = publicationBatchGroups.filter((group) => !group.categoryId);
   if (invalid.length) {
-    status.textContent = `Preencha o título e selecione uma categoria em todas as publicações. Pendências: ${invalid.map((group) => group.title || "Sem título").join(", ")}.`;
+    status.textContent = `Selecione uma categoria em todas as publicações antes de importar.`;
     return;
   }
   const tooLarge = publicationBatchGroups.flatMap((group) => group.files.filter((item) => item.file.size > PUBLICATION_BATCH_MAX_SIZE));
@@ -3882,7 +3882,7 @@ async function runPublicationBatchImport() {
 
       const publishedAt = shouldPublish ? new Date().toISOString() : null;
       const values = {
-        titulo: group.title,
+       titulo: group.title.trim() || "",
         resumo: group.files.length > 1 ? `Galeria com ${group.files.length} fotos deste conjunto.` : "Publicação com foto do equipamento.",
         conteudo: group.files.length > 1 ? "Confira as imagens deste conjunto." : "Confira esta publicação da Max Som.",
         imagem_capa: publicUrls[0],
