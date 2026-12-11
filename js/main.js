@@ -48,11 +48,7 @@ const ADMIN_REFERENCE_CONFIG = {
     name: "#categoriaProdutoNome", description: "#categoriaProdutoDescricao", active: "#categoriaProdutoAtivo",
     list: "#categoriasProdutoLista", message: "#categoriaProdutoMensagem", label: "categoria de produto", saveLabel: "Salvar categoria", updateLabel: "Atualizar categoria"
   },
-  brand: {
-    table: "marcas", form: "#marcaForm", id: "#marcaId", name: "#marcaNome",
-    description: "#marcaDescricao", logo: "#marcaLogoUrl", active: "#marcaAtiva",
-    list: "#marcasLista", message: "#marcaMensagem", label: "marca", saveLabel: "Salvar marca", updateLabel: "Atualizar marca"
-  },
+
   publicationCategory: {
     table: "categoria_publicacao", form: "#categoriaPublicacaoForm", id: "#categoriaPublicacaoId",
     name: "#categoriaPublicacaoNome", description: "#categoriaPublicacaoDescricao", active: "#categoriaPublicacaoAtiva",
@@ -1440,18 +1436,7 @@ async function setupAttendancePage() {
    19. PRODUTOS
    ========================================================= */
 
-function productSearchValue(product) {
-  const values = [
-    product?.nome, product?.Modelo, product?.modelo,
-    product?.descricao, product?.especificacoes,
-    product?.marca, product?.marca_nome, product?.categoria,
-    product?.categoria_nome, product?.nome_categoria,
-    product?.tipo, product?.referencia, product?.codigo,
-    productCategoryNames.get(String(product?.categoria_id || "")),
-    productBrandNames.get(String(product?.marca_id || ""))
-  ];
-  return values.filter(Boolean).join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-}
+
 
 function renderProductList(container, data) {
   if (!container) return;
@@ -1462,7 +1447,6 @@ function renderProductList(container, data) {
   }
   container.innerHTML = data.map((product, index) => {
     const model = product.Modelo || product.modelo || "";
-    const brand = product.marca_nome || product.marca || product.brand || productBrandNames.get(String(product.marca_id || "")) || "";
     const category = product.categoria_nome || product.categoria || product.nome_categoria || product.tipo || productCategoryNames.get(String(product.categoria_id || "")) || "Equipamento";
     const savedImage = product.imagem_capa || product.image_url || product.foto_url || "";
     const image = savedImage || localAudioPhoto(index);
@@ -1473,7 +1457,6 @@ function renderProductList(container, data) {
         <div class="product-info">
           <span class="product-kicker">${esc(category)}</span>
           <h3>${esc(product.nome || "Produto")}</h3>
-          ${brand ? `<p class="product-meta"><strong>Marca:</strong> ${esc(brand)}</p>` : ""}
           ${model ? `<p class="product-meta"><strong>Modelo:</strong> ${esc(model)}</p>` : ""}
           <p>${esc(product.descricao || "Consulte a Max Som para mais informações.")}</p>
           ${product.especificacoes
@@ -1534,7 +1517,6 @@ async function loadPublicProductReferences() {
   if (!isSupabaseReady()) return;
   const [categories, brands] = await Promise.all([
     fetchReferenceRows(["categoria_produto", "categorias_produto"]),
-    fetchReferenceRows(["marcas", "marca"])
   ]);
   productCategoryNames = new Map(categories.map((row) => [String(row.id), row.nome || ""]));
   productBrandNames = new Map(brands.map((row) => [String(row.id), row.nome || ""]));
