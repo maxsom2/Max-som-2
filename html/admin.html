@@ -269,12 +269,6 @@
                   </select>
                 </div>
 
-                <div class="admin-field">
-                  <label for="produtoMarca">Marca *</label>
-                  <select id="produtoMarca" required>
-                    <option value="">Carregando marcas...</option>
-                  </select>
-                </div>
 
                 <div class="admin-field full">
                   <label for="produtoDescricao">Descrição</label>
@@ -369,37 +363,6 @@
 
               <article class="admin-card admin-reference-card">
                 <div class="admin-card-heading">
-                  <h3>Marcas</h3>
-                  <p>Cadastre as marcas dos equipamentos exibidos no catálogo.</p>
-                </div>
-                <form method="post" id="marcaForm" class="admin-form admin-reference-form" onsubmit="event.preventDefault(); if (this.dataset.referenceFormBound !== 'true') { alert('O formulário ainda está carregando. Atualize a página e tente novamente.'); return false; }">
-                  <input type="hidden" id="marcaId">
-                  <div class="admin-field full">
-                    <label for="marcaNome">Nome da marca *</label>
-                    <input id="marcaNome" maxlength="100" required placeholder="Ex.: JBL">
-                  </div>
-                  <div class="admin-field full">
-                    <label for="marcaDescricao">Descrição</label>
-                    <textarea id="marcaDescricao" rows="2" placeholder="Descrição opcional da marca"></textarea>
-                  </div>
-                  <div class="admin-field full">
-                    <label for="marcaLogoUrl">Link do logotipo</label>
-                    <input type="url" id="marcaLogoUrl" placeholder="https://...">
-                  </div>
-                  <div class="admin-checkboxes">
-                    <label class="admin-checkbox"><input type="checkbox" id="marcaAtiva" checked><span>Marca ativa</span></label>
-                  </div>
-                  <div class="admin-form-actions">
-                    <button class="admin-button-primary" type="submit">Salvar marca</button>
-                    <button class="admin-button-secondary" type="button" data-reference-clear="brand">Limpar campos</button>
-                  </div>
-                  <div id="marcaMensagem" class="message hidden" role="status" aria-live="polite"></div>
-                </form>
-                <div class="admin-reference-divider"></div>
-                <h4 class="admin-reference-list-title">Marcas cadastradas</h4>
-                <div id="marcasLista" class="admin-record-list"><p class="admin-loading">Carregando marcas...</p></div>
-              </article>
-
               <article class="admin-card admin-reference-card">
                 <div class="admin-card-heading">
                   <h3>Categorias de publicações</h3>
@@ -536,12 +499,12 @@
 
                 <div class="admin-field">
                   <label for="projetoCategoria">Categoria</label>
-                  <input id="projetoCategoria" placeholder="Ex.: Automotivo">
+                  <input id="projetoCategoria" required placeholder="Ex.: Automotivo">
                 </div>
 
                 <div class="admin-field full">
                   <label for="projetoDescricao">Descrição</label>
-                  <textarea id="projetoDescricao" required rows="4"
+                  <textarea id="projetoDescricao"  rows="4"
                     placeholder="Conte um pouco sobre o projeto"></textarea>
                 </div>
 
@@ -625,7 +588,7 @@
 
                 <div class="admin-field full">
                   <label for="publicacaoConteudo">Conteúdo</label>
-                  <textarea id="publicacaoConteudo" required rows="7"
+                  <textarea id="publicacaoConteudo" rows="7"
                     placeholder="Escreva o conteúdo da publicação"></textarea>
                 </div>
 
